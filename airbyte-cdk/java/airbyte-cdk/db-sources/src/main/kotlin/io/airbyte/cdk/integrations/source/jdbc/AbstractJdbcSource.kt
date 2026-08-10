@@ -449,7 +449,12 @@ abstract class AbstractJdbcSource<Datatype>(
                 .put(INTERNAL_COLUMN_TYPE, resultSet.getString(JDBC_COLUMN_DATA_TYPE))
                 .put(INTERNAL_COLUMN_TYPE_NAME, resultSet.getString(JDBC_COLUMN_TYPE_NAME))
                 .put(INTERNAL_COLUMN_SIZE, resultSet.getInt(JDBC_COLUMN_SIZE))
-                .put(INTERNAL_IS_NULLABLE, resultSet.getString(JDBC_IS_NULLABLE))
+        // Some drivers (e.g. the Redshift driver, for late-binding views) cannot determine
+        // nullability and return null here instead of "YES"/"NO"/"". Guava's ImmutableMap
+        // rejects null values, so only add the entry when a value is actually present.
+        if (resultSet.getString(JDBC_IS_NULLABLE) != null) {
+            fieldMap.put(INTERNAL_IS_NULLABLE, resultSet.getString(JDBC_IS_NULLABLE))
+        }
         if (resultSet.getString(JDBC_DECIMAL_DIGITS) != null) {
             fieldMap.put(INTERNAL_DECIMAL_DIGITS, resultSet.getString(JDBC_DECIMAL_DIGITS))
         }
@@ -594,7 +599,7 @@ abstract class AbstractJdbcSource<Datatype>(
                         LOGGER.debug {
                             "Table ${fields[0].get(INTERNAL_TABLE_NAME).asText()} column ${f.get(INTERNAL_COLUMN_NAME).asText()}" +
                                 "(type ${f.get(INTERNAL_COLUMN_TYPE_NAME).asText()}[${f.get(INTERNAL_COLUMN_SIZE).asInt()}], " +
-                                "nullable ${f.get(INTERNAL_IS_NULLABLE).asBoolean()}) -> $jsonType"
+                                "nullable ${f.path(INTERNAL_IS_NULLABLE).asBoolean()}) -> $jsonType"
                         }
                         object :
                             CommonField<Datatype>(f.get(INTERNAL_COLUMN_NAME).asText(), datatype) {}

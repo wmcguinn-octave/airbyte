@@ -174,6 +174,7 @@ corresponds to that version.
 
 | Version    | Date       | Pull Request                                                | Subject                                                                                                                                                        |
 |:-----------|:-----------|:------------------------------------------------------------|:---------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| 0.48.19    | 2026-08-10 | [\#TBD](https://github.com/airbytehq/airbyte/pull/TBD)      | Fix NPE in JDBC discover when a driver returns null nullability metadata (e.g. Redshift late-binding views).                                                   |
 | 0.48.17    | 2025-06-26 | [\#62052](https://github.com/airbytehq/airbyte/pull/62015)  | Revert change to CDK interface signature.                                                                                                                      |
 | 0.48.16    | 2025-06-27 | [\#61729](https://github.com/airbytehq/airbyte/pull/61729)  | Make function used in testDiscover overridable.                                                                                                                |
 | 0.48.15    | 2025-05-15 | [\#62015](https://github.com/airbytehq/airbyte/pull/62015)  | Add an ooption for sources to exclude today's data.                                                                                                            |
